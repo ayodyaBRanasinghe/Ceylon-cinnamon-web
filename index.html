@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Golden Spice | Authentic Pure Ceylon Cinnamon Export & Retail</title>
+    <!-- Google Fonts: Cormorant Garamond for luxury headings, Plus Jakarta Sans for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+     <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cinnamon: {
+                            50: '#FDF8F5',
+                            100: '#F8ECE4',
+                            200: '#EED5C5',
+                            300: '#DFB69B',
+                            400: '#CD8F6B',
+                            500: '#B86E46',
+                            600: '#9A5434',
+                            700: '#7D4128',
+                            800: '#5C2E1C',
+                            900: '#3D1D11',
+                            950: '#261109',
+                        },
+                        gold: {
+                            300: '#E6C875',
+                            400: '#D4AF37',
+                            500: '#B89225',
+                            600: '#967418',
+                        },
+                        cream: {
+                            50: '#FCFBF9',
+                            100: '#F7F3EC',
+                             200: '#EDE5D8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-50 text-cinnamon-950 font-sans antialiased selection:bg-cinnamon-700 selection:text-white overflow-x-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+      <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cinnamon-200/70 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cinnamon-700 to-cinnamon-900 flex items-center justify-center text-gold-400 shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-tight text-cinnamon-900 block leading-none">Ceylon Golden Spice</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-cinnamon-600 font-medium block mt-0.5">Pure Cinnamomum Verum</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                  <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-cinnamon-800 hover:text-cinnamon-500 transition-colors">Home</a>
+                    <a href="#heritage" class="text-sm font-medium text-cinnamon-800 hover:text-cinnamon-500 transition-colors">Heritage & Process</a>
+                    <a href="#products" class="text-sm font-medium text-cinnamon-800 hover:text-cinnamon-500 transition-colors">Products</a>
+                    <a href="#wholesale" class="text-sm font-medium text-cinnamon-800 hover:text-cinnamon-500 transition-colors">Wholesale / B2B</a>
+                    <a href="#contact" class="text-sm font-medium text-cinnamon-800 hover:text-cinnamon-500 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Buttons (Cart & Wholesale CTA) -->
+                 <div class="flex items-center gap-3">
+                    <a href="#wholesale" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-cinnamon-700 text-cinnamon-800 text-xs font-semibold hover:bg-cinnamon-800 hover:text-white transition-all">
+                        <span>B2B Quote</span>
+                    </a>
+                    <button id="open-cart-btn" aria-label="Open Shopping Cart" class="relative p-2.5 rounded-full bg-cinnamon-900 text-cream-50 hover:bg-cinnamon-800 transition-colors shadow-sm flex items-center gap-2 px-4">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-gold-400"></i>
+                        <span class="text-xs font-semibold hidden sm:inline">Cart</span>
+                        <span id="cart-badge" class="bg-gold-400 text-cinnamon-950 text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-cinnamon-900 hover:bg-cinnamon-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+         <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-b border-cinnamon-200 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-cinnamon-900 hover:bg-cinnamon-100">Home</a>
+            <a href="#heritage" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-cinnamon-900 hover:bg-cinnamon-100">Heritage & Process</a>
+            <a href="#products" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-cinnamon-900 hover:bg-cinnamon-100">Products</a>
+            <a href="#wholesale" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-cinnamon-900 hover:bg-cinnamon-100">Wholesale / B2B</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-cinnamon-900 hover:bg-cinnamon-100">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+     <section id="home" class="relative overflow-hidden bg-gradient-to-br from-cream-100 via-cream-50 to-cinnamon-100/60 pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Decorative Background Orbs -->
+        <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-gold-400/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-96 h-96 rounded-full bg-cinnamon-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cinnamon-900/5 border border-cinnamon-300/60 text-cinnamon-800 text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+                        100% Single-Origin Sri Lankan Harvest
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cinnamon-950 leading-[1.12] tracking-tight">
+                        The World’s Finest <span class="text-cinnamon-600 italic">True Ceylon Cinnamon</span>, Handcrafted in Sri Lanka
+                    </h1>
+                     <p class="text-base sm:text-lg text-cinnamon-800/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Harvested from the coastal estates of Southern Sri Lanka, our authentic <em class="font-serif text-lg">Cinnamomum verum</em> offers delicate sweetness, ultra-low coumarin levels, and golden multi-layered quills rolled by master artisans.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cinnamon-900 text-cream-50 font-semibold text-sm hover:bg-cinnamon-800 transition-all shadow-lg shadow-cinnamon-900/20 flex items-center justify-center gap-2">
+                            <span>Explore Products</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+                        </a>
+                        <a href="#wholesale" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-cinnamon-900 border border-cinnamon-300 font-semibold text-sm hover:border-cinnamon-700 hover:bg-cinnamon-50 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-cinnamon-600"></i>
+                            <span>Request Wholesale Quote</span>
+                        </a> </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cinnamon-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cinnamon-900">&lt;0.004%</p>
+                            <p class="text-xs text-cinnamon-700 font-medium">Ultra-Low Coumarin</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cinnamon-900">35+ Countries</p>
+                            <p class="text-xs text-cinnamon-700 font-medium">Global B2B Export</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-cinnamon-900">GI Certified</p>
+                            <p class="text-xs text-cinnamon-700 font-medium">Protected Origin</p>
+                        </div>
+                    </div>
+                </div>
+ <!-- Right Visual Showcase -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-cinnamon-200">
+                        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/800x1000/5C2E1C/F7F3EC?text=Pure+Ceylon+Cinnamon+Quills'"
+                             alt="Authentic Ceylon Cinnamon Quills"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cinnamon-950/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 text-cream-50">
+                            <span class="inline-block px-3 py-1 rounded-full bg-gold-400 text-cinnamon-950 text-xs font-bold uppercase tracking-wider mb-2">Alba Grade Reserve</span>
+                            <p class="font-serif text-2xl font-semibold">Hand-Peeled Cigar-Rolled Quills</p>
+                            <p class="text-xs text-cream-200 mt-1">Galle & Matara Coastal Estates, Sri Lanka</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Certification Badge -->
+                    <div class="hidden sm:flex items-center gap-3 bg-white p-4 rounded-2xl shadow-xl border border-cinnamon-100 absolute -bottom-6 -left-6 max-w-xs">
+                        <div class="w-12 h-12 rounded-xl bg-cinnamon-100 text-cinnamon-800 flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-6 h-6 text-gold-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-cinnamon-950 uppercase tracking-wider">EU & USDA Organic</p>
+                            <p class="text-xs text-cinnamon-700 mt-0.5">ISO 22000 & HACCP Certified Processing Facility</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heritage & Ceylon vs Cassia Comparison Section -->
+    <section id="heritage" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-cinnamon-600">Botanical Purity & Heritage</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cinnamon-950 mt-2">
+                    Why True Ceylon Cinnamon Stands Apart
+                </h2>
+                <p class="text-cinnamon-800/80 mt-4 text-base leading-relaxed">
+                    Over 90% of commercial cinnamon sold globally is coarse Cassia bark. True Ceylon Cinnamon (<em class="font-serif">Cinnamomum verum</em>) is prized by Michelin-starred chefs, wellness brands, and apothecaries for its delicate floral aroma and safety for daily consumption.
+                </p>
+            </div>
+
+            <!-- Comparison Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+                <!-- True Ceylon Cinnamon -->
+                <div class="rounded-3xl bg-gradient-to-br from-cinnamon-900 to-cinnamon-950 text-cream-50 p-8 sm:p-10 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-gold-400/10 rounded-full blur-2xl"></div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1 rounded-full bg-gold-400 text-cinnamon-950 text-xs font-bold uppercase tracking-wider">True Cinnamon</span>
+                        <i data-lucide="check-circle-2" class="w-7 h-7 text-gold-400"></i>
+                    </div>
+                    <h3 class="font-serif text-3xl font-bold text-white mb-2">Pure Ceylon Cinnamon</h3>
+                    <p class="text-sm text-gold-300 italic mb-6">Cinnamomum verum — Native to Sri Lanka</p>
+                    <ul class="space-y-4 text-sm text-cream-100">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i>
+                            <span><strong>Ultra-Low Coumarin (&lt;0.004%):</strong> Safe for daily culinary, nutraceutical, and therapeutic use without liver toxicity risks.</span>
+                        </li>
+                         <li class="flex items-start gap-3">
+                            <i data-lucide="layers" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i>
+                            <span><strong>Paper-Thin Multi-Layered Quills:</strong> Soft, flaky inner bark rolled like a cigar—easily ground in a standard spice grinder.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="sun" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i>
+                            <span><strong>Complex Flavor Profile:</strong> Warm, naturally sweet with subtle notes of citrus, clove, and floral honey.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Common Cassia -->
+                <div class="rounded-3xl bg-cream-100 border border-cinnamon-200 text-cinnamon-900 p-8 sm:p-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1 rounded-full bg-cinnamon-200 text-cinnamon-800 text-xs font-bold uppercase tracking-wider">Commercial Substitute</span>
+                        <i data-lucide="alert-circle" class="w-7 h-7 text-cinnamon-500"></i>
+                    </div>
+                    <h3 class="font-serif text-3xl font-bold text-cinnamon-950 mb-2">Common Cassia Bark</h3>
+                    <p class="text-sm text-cinnamon-600 italic mb-6">Cinnamomum cassia — Bulk Industrial Spice</p>
+                    <ul class="space-y-4 text-sm text-cinnamon-800">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-cinnamon-500 shrink-0 mt-0.5"></i>
+                            <span><strong>High Coumarin Content (Up to 1%):</strong> Up to 250x higher coumarin levels, restricted in European food regulations.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-cinnamon-500 shrink-0 mt-0.5"></i>
+                            <span><strong>Single Thick Hard Bark:</strong> Hollow, woody, dark reddish-brown curls that are extremely hard to break.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-cinnamon-500 shrink-0 mt-0.5"></i>
+                            <span><strong>Harsh, Pungent Bite:</strong> Dominated by aggressive cinnamaldehyde heat that overwhelms delicate recipes.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Traditional Craftsmanship Steps -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl bg-cream-50 border border-cinnamon-200/70">
+                    <span class="font-serif text-3xl font-bold text-cinnamon-400">01</span>
+                    <h4 class="font-serif text-xl font-bold text-cinnamon-950 mt-2">Selective Dawn Harvest</h4>
+                    <p class="text-sm text-cinnamon-700 mt-2 leading-relaxed">Two-year-old cinnamon shoots are sustainably coppiced during monsoon mornings when sap flow loosens the inner bark.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cream-50 border border-cinnamon-200/70">
+                    <span class="font-serif text-3xl font-bold text-cinnamon-400">02</span>
+                    <h4 class="font-serif text-xl font-bold text-cinnamon-950 mt-2">Brass Rod Rubbing</h4>
+                    <p class="text-sm text-cinnamon-700 mt-2 leading-relaxed">Master peelers gently rub the shoots with a solid brass rod to release the delicate inner bark without bruising its essential oils.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cream-50 border border-cinnamon-200/70">
+                    <span class="font-serif text-3xl font-bold text-cinnamon-400">03</span>
+                    <h4 class="font-serif text-xl font-bold text-cinnamon-950 mt-2">Artisanal Quill Rolling</h4>
+                    <p class="text-sm text-cinnamon-700 mt-2 leading-relaxed">Paper-thin strips are nested inside one another by hand to form seamless 42-inch quills, then trimmed to international export specs.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-cream-50 border border-cinnamon-200/70">
+                    <span class="font-serif text-3xl font-bold text-cinnamon-400">04</span>
+                    <h4 class="font-serif text-xl font-bold text-cinnamon-950 mt-2">Shade Curing & Grading</h4>
+                    <p class="text-sm text-cinnamon-700 mt-2 leading-relaxed">Slowly air-cured away from direct sunlight to preserve golden hue, volatile oils, and moisture below 12%.</p>
+                </div>
+            </div>
+<!-- Certifications Bar -->
+            <div class="mt-16 pt-10 border-t border-cinnamon-200/80 flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-cinnamon-800">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-cinnamon-600"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Ceylon Cinnamon GI Protected</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="leaf" class="w-6 h-6 text-cinnamon-600"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">USDA & EU Organic</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="check-square" class="w-6 h-6 text-cinnamon-600"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">ISO 22000 & HACCP</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="flask-conical" class="w-6 h-6 text-cinnamon-600"></i>
+                    <span class="text-xs font-bold uppercase tracking-wider">Lab Tested Coumarin Free</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Product Showcase Section -->
+    <section id="products" class="py-20 lg:py-28 bg-cream-100/70 border-y border-cinnamon-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-cinnamon-600">Export & Retail Collection</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cinnamon-950 mt-2">
+                        Pure Ceylon Cinnamon Portfolio
+                    </h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="category-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-cinnamon-900 text-cream-50 transition-all">All Products</button>
+                    <button data-filter="quills" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-cinnamon-800 border border-cinnamon-200 hover:border-cinnamon-600 transition-all">Cinnamon Quills</button>
+                    <button data-filter="powder" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-cinnamon-800 border border-cinnamon-200 hover:border-cinnamon-600 transition-all">Powders</button>
+                    <button data-filter="oils" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-cinnamon-800 border border-cinnamon-200 hover:border-cinnamon-600 transition-all">Essential Oils</button>
+                    <button data-filter="tea" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-cinnamon-800 border border-cinnamon-200 hover:border-cinnamon-600 transition-all">Artisan Tea</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Wholesale / B2B & Export Section -->
+    <section id="wholesale" class="py-20 lg:py-28 bg-cinnamon-950 text-cream-50 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#D4AF37 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Left Export Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-gold-400/20 text-gold-300 border border-gold-400/30 text-xs font-bold uppercase tracking-wider">
+                        Global B2B & Private Label
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                        Direct Sri Lankan Export & Wholesale Supply
+                    </h2>
+                    <p class="text-cream-200/90 text-base leading-relaxed">
+                        Partner directly with our Colombo & Galle export house for container loads, air-freight bulk orders, or turnkey private-label retail packaging. Complete phytosanitary, Certificate of Origin (COO), and COA lab reports included with every shipment.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <i data-lucide="package-check" class="w-6 h-6 text-gold-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-semibold text-white text-sm">Flexible Export Packaging</h4>
+                                <p class="text-xs text-cream-200/80 mt-1">10kg / 25kg moisture-barrier kraft cartons, bales, amber glass drums for essential oils, or custom retail pouches.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <i data-lucide="ship" class="w-6 h-6 text-gold-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h4 class="font-semibold text-white text-sm">FOB Colombo & CIF Worldwide</h4>
+                                <p class="text-xs text-cream-200/80 mt-1">MOQ starting at 50 kg for air freight and 500 kg+ for LCL/FCL sea shipments to North America, EU, Middle East, and APAC.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Wholesale Inquiry Form -->
+                <div class="lg:col-span-7 bg-white text-cinnamon-950 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cinnamon-950">Request a Wholesale / B2B Quote</h3>
+                    <p class="text-sm text-cinnamon-700 mt-1 mb-6">Receive current FOB/CIF export pricing and sample availability within 24 business hours.</p>
+
+                    <form id="wholesale-form" class="space-y-5" novalidate>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="ws-name" class="block text-xs font-bold uppercase tracking-wider text-cinnamon-800 mb-1.5">Full Name *</label>
+                                <input type="text" id="ws-name" required placeholder="e.g., Elena Vance" class="w-full px-4 py-3 rounded-xl border border-cinnamon-200 bg-cream-50 text-sm focus:outline-none focus:border-cinnamon-700 focus:ring-2 focus:ring-cinnamon-700/20">
+                            </div>
+                            <div>
+                                <label for="ws-company" class="block text-xs font-bold uppercase tracking-wider text-cinnamon-800 mb-1.5">Company / Brand *</label>
+                                <input type="text" id="ws-company" required placeholder="e.g., Artisan Spice Co." class="w-full px-4 py-3 rounded-xl border border-cinnamon-200 bg-cream-50 text-sm focus:outline-none focus:border-cinnamon-700 focus:ring-2 focus:ring-cinnamon-700/20">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="ws-email" class="block text-xs font-bold uppercase tracking-wider text-cinnamon-800 mb-1.5">Business Email *</label>
+                                <input type="email" id="ws-email" required placeholder="elena@company.com" class="w-full px-4 py-3 rounded-xl border border-cinnamon-200 bg-cream-50 text-sm focus:outline-none focus:border-cinnamon-700 focus:ring-2 focus:ring-cinnamon-700/20">
+                            </div>
+                            <div>
+                                <label for="ws-country" class="block text-xs font-bold uppercase tracking-wider text-cinnamon-800 mb-1.5">Destination Country *</label>
+                                <input type="text" id="ws-country" required placeholder="e.g., United States, Germany, UAE" class="w-full px-4 py-3 rounded-xl border border-cinnamon-200 bg-cream-50 text-sm focus:outline-none focus:border-cinnamon-700 focus:ring-2 focus:ring-cinnamon-700/20">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="ws-product" class="block text-xs font-bold uppercase tracking-wider text-cinnamon-800 mb-1.5">Primary Product Grade *</label>
+                                <select id="ws-product" class="w-full px-4 py-3 rounded-xl border border-cinnamon-200 bg-cream-50 text-sm focus:outline-none focus:border-cinnamon-700 focus:ring-2 focus:ring-cinnamon-700/20">
+                                    <option value="Alba Grade Quills (6mm)">Alba Grade Quills (6mm)</option>
+                                    <option value="C5 Special Quills (10mm)">C5 Special Quills (10mm)</option>
+                                    <option value="Organic Ceylon Cinnamon Powder">Organic Ceylon Cinnamon Powder</option>
+                                    <option value="Cinnamon Bark Essential Oil">Cinnamon Bark Essential Oil (Steam Distilled)</option>
+                                    <option value="Cinnamon Leaf Essential Oil">Cinnamon Leaf Essential Oil</option>
+                                    <option value="Private Label / Assorted">Private Label / Assorted Portfolio</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="ws-volume" class="block text-xs font-bold uppercase tracking-wider text-cinnamon-800 mb-1.5">Estimated Order Volume</label>
+                                <select id="ws-volume" class="w-full px-4 py-3 rounded-xl border border-cinnamon-200 bg-cream-50 text-sm focus:outline-none focus:border-cinnamon-700 focus:ring-2 focus:ring-cinnamon-700/20">
+                                    <option value="Sample Kit (1 - 5 kg)">Sample Kit (1 – 5 kg)</option>
+                                    <option value="50 kg - 250 kg (Air Freight)">50 kg – 250 kg (Air Freight)</option>
+                                    <option value="250 kg - 1,000 kg (LCL Sea)">250 kg – 1,000 kg (LCL Sea)</option>
+                                    <option value="1 Metric Ton+ (FCL Container)">1 Metric Ton+ (FCL Container)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="ws-notes" class="block text-xs font-bold uppercase tracking-wider text-cinnamon-800 mb-1.5">Specifications & Packaging Requirements</label>
+                            <textarea id="ws-notes" rows="3" placeholder="Specify quill length (e.g., 3-inch, 5-inch, 42-inch), organic certification needs, or private label details..." class="w-full px-4 py-3 rounded-xl border border-cinnamon-200 bg-cream-50 text-sm focus:outline-none focus:border-cinnamon-700 focus:ring-2 focus:ring-cinnamon-700/20"></textarea>
+                        </div>
+
+                        <div id="ws-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-cinnamon-900 text-cream-50 font-semibold text-sm hover:bg-cinnamon-800 transition-all shadow-lg flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                            <span>Submit Export Inquiry</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Sri Lanka Export Hub Section -->
+    <section id="contact" class="py-20 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-3xl bg-white border border-cinnamon-200/70 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-cinnamon-100 text-cinnamon-800 flex items-center justify-center mb-5">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-cinnamon-700"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-cinnamon-950">Colombo Export Office</h3>
+                    <p class="text-sm text-cinnamon-700 mt-2 leading-relaxed">
+                        No. 42, Spice Trade Avenue,<br>
+                        Colombo 03, Western Province,<br>
+                        Sri Lanka
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-white border border-cinnamon-200/70 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-cinnamon-100 text-cinnamon-800 flex items-center justify-center mb-5">
+                        <i data-lucide="sprout" class="w-6 h-6 text-cinnamon-700"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-cinnamon-950">Processing & Distillation Estate</h3>
+                    <p class="text-sm text-cinnamon-700 mt-2 leading-relaxed">
+                        Karandeniya Cinnamon Belt,<br>
+                        Galle District, Southern Province,<br>
+                        Sri Lanka
+                    </p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-white border border-cinnamon-200/70 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-cinnamon-100 text-cinnamon-800 flex items-center justify-center mb-5">
+                        <i data-lucide="phone-call" class="w-6 h-6 text-cinnamon-700"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-cinnamon-950">Direct Trade Desk</h3>
+                    <p class="text-sm text-cinnamon-700 mt-2 leading-relaxed">
+                        Export Desk: +94 11 245 8890<br>
+                        Email: exports@ceylongoldenspice.lk<br>
+                        Mon – Sat: 8:30 AM – 6:00 PM (IST)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cinnamon-950 text-cream-200 border-t border-cinnamon-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-cinnamon-900">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-gold-400 text-cinnamon-950 flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-white">Ceylon Golden Spice</span>
+                    </div>
+                    <p class="text-sm text-cream-200/75 max-w-md leading-relaxed">
+                        Dedicated to preserving Sri Lanka’s centuries-old cinnamon peeling heritage while delivering traceable, lab-certified Pure Ceylon Cinnamon to discerning kitchens and global brands.
+                    </p>
+                    <p class="text-xs text-gold-400 font-medium">Registered Exporter — Sri Lanka Export Development Board (EDB)</p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-cream-200/80">
+                        <li><a href="#home" class="hover:text-gold-400 transition-colors">Home</a></li>
+                        <li><a href="#heritage" class="hover:text-gold-400 transition-colors">Ceylon vs. Cassia</a></li>
+                        <li><a href="#products" class="hover:text-gold-400 transition-colors">Retail & Bulk Products</a></li>
+                        <li><a href="#wholesale" class="hover:text-gold-400 transition-colors">Request Export Quote</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Export Grades</h4>
+                    <ul class="space-y-2.5 text-sm text-cream-200/80">
+                        <li>Alba Quills (6mm)</li>
+                        <li>C5 Special & C5 Quills</li>
+                        <li>M4 & H1 Commercial Grades</li>
+                        <li>Steam-Distilled Bark & Leaf Oils</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-200/60 gap-4">
+                <p>&copy; 2026 Ceylon Golden Spice (Pvt) Ltd. All rights reserved. Origin: Sri Lanka.</p>
+                <div class="flex items-center gap-6">
+                    <span>Phytosanitary Certified</span>
+                    <span>ISO 22000</span>
+                    <span>Pure Cinnamomum Verum</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Shopping Cart Drawer -->
+    <div id="cart-drawer-backdrop" class="fixed inset-0 bg-cinnamon-950/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 bg-white border-b border-cinnamon-200 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-cinnamon-800"></i>
+                <h3 class="font-serif text-2xl font-bold text-cinnamon-950">Your Spice Cart</h3>
+            </div>
+            <button id="close-cart-btn" aria-label="Close Cart" class="p-2 rounded-full hover:bg-cinnamon-100 text-cinnamon-800 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Populated via JS -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-6 bg-white border-t border-cinnamon-200 space-y-4">
+            <div class="flex items-center justify-between text-sm text-cinnamon-700">
+                <span>International Tracked Shipping</span>
+                <span class="font-semibold text-cinnamon-900">Calculated at Checkout</span>
+            </div>
+            <div class="flex items-center justify-between text-lg font-bold text-cinnamon-950 pt-2 border-t border-cinnamon-100">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <button id="checkout-btn" class="w-full py-3.5 rounded-xl bg-cinnamon-900 text-cream-50 font-semibold text-sm hover:bg-cinnamon-800 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+                Proceed to Retail Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Application Logic -->
+    <script>
+        // Product Catalog Data
+        const products = [
+            {
+                id: 'alba-quills',
+                name: 'Alba Grade Ceylon Quills',
+                category: 'quills',
+                grade: 'Ultra-Fine • 6mm Diameter',
+                weight: '250g Craft Tube',
+                price: 34.00,
+                badge: 'Rarest Grade',
+                description: 'Pencil-thin, golden cigar-rolled quills hand-peeled by master artisans. Delicate sweet aroma with zero bitterness.',
+                image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x450/7D4128/FCFBF9?text=Alba+Grade+Quills'
+            },
+            {
+                id: 'c5-special',
+                name: 'C5 Special Cinnamon Quills',
+                category: 'quills',
+                grade: 'Export Gold • 10mm Diameter',
+                weight: '500g Resealable Pouch',
+                price: 42.00,
+                badge: 'Bestseller',
+                description: 'Smooth, uniform golden-tan quills with rich essential oil content. Ideal for gourmet infusions, patisserie, and specialty tea.',
+                image: 'https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x450/9A5434/FCFBF9?text=C5+Special+Quills'
+            },
+            {
+                id: 'ceylon-powder',
+                name: 'Organic Ceylon Cinnamon Powder',
+                category: 'powder',
+                grade: 'Cold-Milled • 100 Mesh',
+                weight: '300g Amber Glass Jar',
+                price: 24.50,
+                badge: 'USDA Organic',
+                description: 'Cryogenically milled from pure C5 quills to lock in volatile aromatics. Silky texture with <0.004% coumarin for daily wellness.',
+                image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x450/B86E46/FCFBF9?text=Ceylon+Cinnamon+Powder'
+            },
+            {
+                id: 'bark-oil',
+                name: 'Ceylon Cinnamon Bark Essential Oil',
+                category: 'oils',
+                grade: 'Steam Distilled • 65%+ Cinnamaldehyde',
+                weight: '30ml Dropper Bottle',
+                price: 48.00,
+                badge: 'Therapeutic Grade',
+                description: 'Pure steam-distilled oil extracted from inner Ceylon cinnamon bark. Warm, spicy-sweet profile prized in perfumery and aromatherapy.',
+                image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x450/5C2E1C/FCFBF9?text=Cinnamon+Bark+Oil'
+            },
+            {
+                id: 'leaf-oil',
+                name: 'Ceylon Cinnamon Leaf Essential Oil',
+                category: 'oils',
+                grade: '100% Pure • High Eugenol',
+                weight: '50ml Amber Bottle',
+                price: 26.00,
+                badge: 'Estate Distilled',
+                description: 'Distilled from sun-dried aromatic cinnamon leaves in Galle. Earthy, clove-warm botanical oil for natural formulations and diffusers.',
+                image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x450/7D4128/FCFBF9?text=Cinnamon+Leaf+Oil'
+            },
+            {
+                id: 'cinnamon-tea',
+                name: 'Golden Cinnamon & Ceylon Black Tea',
+                category: 'tea',
+                grade: 'Whole Leaf OP1 + Alba Chips',
+                weight: '150g Loose Leaf Tin',
+                price: 22.00,
+                badge: 'Artisan Blend',
+                description: 'High-grown Dimbula Ceylon black tea blended with crushed Alba cinnamon bark for a naturally sweet, caffeine-balanced cup.',
+                image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=700&q=80',
+                fallback: 'https://placehold.co/600x450/3D1D11/FCFBF9?text=Ceylon+Cinnamon+Tea'
+            }
+            ];
+
+        // Cart State
+        let cart = [];
+
+        // DOM Elements
+        const productGrid = document.getElementById('product-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cartBadge = document.getElementById('cart-badge');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartSubtotalEl = document.getElementById('cart-subtotal');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartBackdrop = document.getElementById('cart-drawer-backdrop');
+
+        // Render Product Cards
+        function renderProducts(filter = 'all') {
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            productGrid.innerHTML = filtered.map(product => `
+                <article class="group bg-white rounded-3xl border border-cinnamon-200/70 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-cinnamon-100">
+                        <img src="${product.image}"
+                             onerror="this.src='${product.fallback}'"
+                             alt="${product.name}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cinnamon-950/85 backdrop-blur-xs text-gold-300 text-[11px] font-bold uppercase tracking-wider">
+                            ${product.badge}
+                        </span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-cinnamon-600 font-semibold mb-1.5">
+                                <span>${product.grade}</span>
+                                <span>${product.weight}</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-cinnamon-950 group-hover:text-cinnamon-700 transition-colors">
+                                ${product.name}
+                            </h3>
+                            <p class="text-sm text-cinnamon-800/80 mt-2.5 leading-relaxed">
+                                ${product.description}
+                            </p>
+                        </div>
+
+                        <div class="pt-6 mt-6 border-t border-cinnamon-100 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs text-cinnamon-500 block">Retail Pack</span>
+                                <span class="font-serif text-2xl font-bold text-cinnamon-950">$${product.price.toFixed(2)}</span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button onclick="inquireProduct('${product.name}')"
+                                        title="Request Bulk Quote"
+                                        class="px-3.5 py-2.5 rounded-xl border border-cinnamon-300 text-cinnamon-800 text-xs font-semibold hover:bg-cinnamon-100 transition-colors">
+                                    Bulk
+                                </button>
+                                <button onclick="addToCart('${product.id}')"
+                                        class="px-4 py-2.5 rounded-xl bg-cinnamon-900 text-cream-50 text-xs font-semibold hover:bg-cinnamon-800 transition-colors flex items-center gap-1.5 shadow-sm">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5 text-gold-400"></i>
+                                    <span>Add to Cart</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Category Filter Handlers
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-cinnamon-900', 'text-cream-50');
+                    b.classList.add('bg-white', 'text-cinnamon-800', 'border', 'border-cinnamon-200');
+                });
+                btn.classList.remove('bg-white', 'text-cinnamon-800', 'border', 'border-cinnamon-200');
+                btn.classList.add('bg-cinnamon-900', 'text-cream-50');
+                renderProducts(btn.dataset.filter);
+            });
+        });
+
+        // Pre-fill Wholesale Form when clicking "Bulk" on a Product Card
+        window.inquireProduct = function(productName) {
+            const wholesaleSection = document.getElementById('wholesale');
+            const notesField = document.getElementById('ws-notes');
+            notesField.value = `Interested in wholesale/bulk export pricing for: ${productName}. Please share FOB/CIF rates and MOQ details.`;
+            wholesaleSection.scrollIntoView({ behavior: 'smooth' });
+            showToast(`Pre-filled wholesale inquiry for ${productName}`);
+        };
+
+        // Cart Functions
+        window.addToCart = function(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added "${product.name}" to your cart`);
+        };
+
+        window.updateCartQty = function(productId, delta) {
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartBadge.textContent = totalItems;
+            cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-cinnamon-100 text-cinnamon-500 flex items-center justify-center mb-4">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-serif text-xl font-bold text-cinnamon-900">Your spice cart is empty</p>
+                        <p class="text-xs text-cinnamon-600 mt-1 max-w-xs">Explore our single-origin Alba quills, organic powders, and essential oils.</p>
+                    </div>
+                `;
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 p-3.5 rounded-2xl bg-white border border-cinnamon-200/70 items-center">
+                        <img src="${item.image}" onerror="this.src='${item.fallback}'" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-serif text-base font-bold text-cinnamon-950 truncate">${item.name}</h4>
+                            <p class="text-xs text-cinnamon-600">${item.weight}</p>
+                            <p class="text-sm font-bold text-cinnamon-900 mt-1">$${(item.price * item.qty).toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-cream-100 rounded-lg p-1 border border-cinnamon-200">
+                            <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded flex items-center justify-center text-cinnamon-800 hover:bg-white font-bold">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded flex items-center justify-center text-cinnamon-800 hover:bg-white font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // Open / Close Cart Drawer
+        function openCart() {
+            cartBackdrop.classList.remove('hidden');
+            cartDrawer.classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            cartBackdrop.classList.add('hidden');
+            cartDrawer.classList.add('translate-x-full');
+        }
+
+        document.getElementById('open-cart-btn').addEventListener('click', openCart);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        cartBackdrop.addEventListener('click', closeCart);
+
+        // Simulated Retail Checkout
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+            const total = cartSubtotalEl.textContent;
+            cart = [];
+            updateCartUI();
+            closeCart();
+            showToast(`Order confirmed (${total})! Dispatching from Colombo, Sri Lanka.`);
+        });
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Wholesale Inquiry Form Validation & Submission
+        const wholesaleForm = document.getElementById('wholesale-form');
+        const wsFeedback = document.getElementById('ws-feedback');
+
+        wholesaleForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('ws-name').value.trim();
+            const company = document.getElementById('ws-company').value.trim();
+            const email = document.getElementById('ws-email').value.trim();
+            const country = document.getElementById('ws-country').value.trim();
+            const product = document.getElementById('ws-product').value;
+            const volume = document.getElementById('ws-volume').value;
+
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            if (!name || !company || !emailValid || !country) {
+                wsFeedback.className = 'p-4 rounded-xl text-sm font-medium bg-red-50 text-red-800 border border-red-200 block';
+                wsFeedback.textContent = 'Please complete all required fields with a valid business email address.';
+                return;
+            }
+
+            wsFeedback.className = 'p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-900 border border-emerald-200 block';
+            wsFeedback.innerHTML = `<strong>Export Inquiry Received!</strong> Thank you, ${name} (${company}). Our Colombo Trade Desk has logged your request for <strong>${product}</strong> (${volume}) to ${country} and will send FOB/CIF quotes to <strong>${email}</strong> shortly.`;
+            wholesaleForm.reset();
+            showToast('Wholesale quote request submitted successfully!');
+        });
+
+        // Custom Toast Notification Helper
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 bg-cinnamon-950 text-cream-50 px-4 py-3 rounded-xl shadow-xl border border-gold-400/30 text-xs font-medium transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-gold-400 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Initialize Page
+        renderProducts('all');
+        updateCartUI();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
+
+
+
